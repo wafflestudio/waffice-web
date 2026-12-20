@@ -3,6 +3,9 @@
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { useAuth } from "@/components/providers/auth-provider"
+import { RegistrationHeader } from "@/components/registration/registration-header"
+import { registrationPreviewEnabled } from "@/lib/registration-preview"
+import { cn } from "@/lib/utils"
 import { Lnb } from "./lnb"
 
 interface MainLayoutProps {
@@ -24,11 +27,36 @@ export function MainLayout({ children }: MainLayoutProps) {
 		return null
 	}
 
+	if (pathname === "/registration" || pathname === "/registration/") return <main>{children}</main>
+
+	const previewDashboard = registrationPreviewEnabled && pathname === "/"
 	return (
-		<div className="flex h-screen overflow-hidden bg-white">
+		<div
+			className={cn(
+				"flex h-screen overflow-hidden bg-white",
+				previewDashboard && "max-md:[&>aside]:hidden md:[&>aside]:[zoom:0.9]",
+			)}
+		>
 			<Lnb />
-			<main className="min-w-0 flex-1 overflow-auto bg-white">
-				<div className="flex min-h-full flex-col w-full px-[40px] py-[30px]">{children}</div>
+			<main
+				className={cn(
+					"min-w-0 flex-1 overflow-auto bg-white",
+					previewDashboard && "md:bg-black-100",
+				)}
+			>
+				{previewDashboard && (
+					<div className="md:hidden">
+						<RegistrationHeader />
+					</div>
+				)}
+				<div
+					className={cn(
+						"flex min-h-full flex-col w-full px-[40px] py-[30px]",
+						previewDashboard && "max-md:p-0 md:pt-8 md:pb-10",
+					)}
+				>
+					{children}
+				</div>
 			</main>
 		</div>
 	)
