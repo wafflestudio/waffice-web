@@ -1,3 +1,4 @@
+import "@fontsource-variable/42dot-sans"
 import { notFound } from "next/navigation"
 import { RegistrationForm } from "@/components/registration/registration-form"
 import { registrationPreviewEnabled } from "@/lib/registration-preview"
