@@ -7,6 +7,7 @@ import { RegistrationNotice } from "@/components/registration/registration-notic
 import { usePendingUsers } from "@/hooks/use-members"
 import { useRequests } from "@/hooks/use-requests"
 import { registrationPreviewEnabled } from "@/lib/registration-preview"
+import { cn } from "@/lib/utils"
 import type { UserLnbRole } from "@/types"
 
 interface StatCardProps {
@@ -95,19 +96,38 @@ export default function DashboardPage() {
 	const requestCount = receivedRequests.data?.items.length
 
 	return (
-		<div className="mx-auto flex w-full max-w-[1100px] flex-col gap-[30px] px-[20px] pt-6 md:gap-[60px] md:pt-[38px] pb-[40px]">
-			<header className="flex flex-col gap-[4px]">
-				<h1 className="text-[28px] font-semibold leading-[1.5] tracking-[-0.28px] text-black-900">
-					안녕하세요, {user?.name ?? "회원"}님
-				</h1>
-				<p className="text-[16px] font-medium leading-[1.5] tracking-[-0.16px] text-black-900">
-					와플스튜디오 회원 포털 와피스에 오신 것을 환영합니다!
-				</p>
-			</header>
+		<div
+			className={cn(
+				"mx-auto flex w-full flex-col",
+				registrationPreviewEnabled
+					? "gap-3 max-md:px-5 max-md:py-6"
+					: "max-w-[1100px] gap-[30px] px-[20px] pt-6 md:gap-[60px] md:pt-[38px] pb-[40px]",
+			)}
+		>
+			{registrationPreviewEnabled ? (
+				<>
+					<h1 className="mb-[13px] text-[24px] font-bold leading-8 tracking-[-0.023em] text-[#1a1a1a]">
+						와피스 대시보드
+					</h1>
+					<RegistrationNotice />
+				</>
+			) : (
+				<header className="flex flex-col gap-[4px]">
+					<h1 className="text-[28px] font-semibold leading-[1.5] tracking-[-0.28px] text-black-900">
+						안녕하세요, {user?.name ?? "회원"}님
+					</h1>
+					<p className="text-[16px] font-medium leading-[1.5] tracking-[-0.16px] text-black-900">
+						와플스튜디오 회원 포털 와피스에 오신 것을 환영합니다!
+					</p>
+				</header>
+			)}
 
-			{registrationPreviewEnabled && <RegistrationNotice />}
-
-			<div className="flex flex-col gap-[40px]">
+			<div
+				className={cn(
+					"flex flex-col gap-[40px]",
+					registrationPreviewEnabled && "rounded-[15px] bg-white md:p-5",
+				)}
+			>
 				{showReceivedRequests && (
 					<div className="flex flex-wrap gap-[20px]">
 						{showPendingMembers && (

@@ -132,11 +132,11 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 						onLostPointerCapture={finish}
 					/>
 					{!value && !drawing && (
-						<div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 text-base text-black-500">
+						<div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 text-base tracking-normal text-black-500">
 							<span className="size-10 rounded-full bg-peach-300/20 p-2 motion-safe:animate-pulse">
 								<span className="block size-6 rounded-full bg-peach-300/20" />
 							</span>
-							여기에 서명해 주세요
+							<span className="translate-y-[2px]">여기에 서명해 주세요</span>
 						</div>
 					)}
 					<button
@@ -154,7 +154,7 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 					{value && (
 						<button
 							type="button"
-							className="absolute right-[10px] bottom-[10px] flex h-8 items-center gap-2 rounded bg-black-100 px-3 text-sm font-medium"
+							className="absolute right-[10px] bottom-[10px] flex h-8 items-center gap-2 rounded bg-black/[0.04] px-3 text-sm tracking-normal font-medium"
 							onClick={() => {
 								previous.current = value
 								onChange(null)
@@ -182,7 +182,7 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 						type="button"
 						variant="tertiary"
 						disabled={uploading}
-						className="h-8 w-[116px] px-1 py-0 text-sm font-medium"
+						className="h-8 w-[116px] px-1 py-0 text-sm tracking-normal text-[#1e1e1e] font-medium"
 						onClick={() => input.current?.click()}
 					>
 						서명 업로드
@@ -191,7 +191,7 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 						type="button"
 						variant="tertiary"
 						disabled={uploading}
-						className="h-8 w-[116px] px-1 py-0 text-sm font-medium"
+						className="h-8 w-[116px] px-1 py-0 text-sm tracking-normal text-[#1e1e1e] font-medium"
 						onClick={() => {
 							if (previous.current) onChange(previous.current)
 							else notify("이번 미리보기에서 저장한 서명이 없습니다.")
@@ -204,7 +204,7 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 			<div className="flex justify-end gap-[10px]">
 				<ActionButton
 					type="button"
-					className="w-[121px] bg-black-200 px-2 text-black-700 hover:bg-black-300"
+					className="w-[121px] bg-black/[0.04] px-2 tracking-normal text-black-700 hover:bg-black-300"
 					disabled={uploading}
 					onClick={() => proceed(true)}
 				>
@@ -213,7 +213,7 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 				<ActionButton
 					type="button"
 					disabled={!value || uploading}
-					className={cn("px-2", expanded ? "w-[121px]" : "flex-1")}
+					className={cn("px-2 tracking-normal", expanded ? "w-[121px]" : "flex-1")}
 					onClick={() => proceed(false)}
 				>
 					등록 완료
@@ -232,7 +232,9 @@ export function SignatureField({ value, onChange, onContinue, notify }: Signatur
 					className="fixed top-1/2 left-1/2 z-50 max-h-[95dvh] w-[min(840px,95vw)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-[15px] bg-black-100 p-5 shadow-[0_0_10px_0_#0002]"
 				>
 					<div className="mb-[30px] flex items-center justify-between">
-						<Dialog.Title className="text-[17px] font-semibold">서명 등록</Dialog.Title>
+						<Dialog.Title className="text-[17px] leading-6 tracking-[-0.02em] font-semibold text-[#1a1a1a]">
+							서명 등록
+						</Dialog.Title>
 						<Dialog.Close aria-label="서명창 닫기">
 							<Image src="/registration/close.svg" width={24} height={24} alt="" />
 						</Dialog.Close>

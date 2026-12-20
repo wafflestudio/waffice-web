@@ -45,7 +45,7 @@ function Panel({ title, open, onToggle, children }: PanelProps) {
 					aria-expanded={open}
 					aria-controls={id}
 					onClick={onToggle}
-					className="flex w-full items-center justify-between p-5 text-[17px] font-semibold leading-[1.4]"
+					className="flex w-full items-center justify-between p-5 text-[17px] font-semibold leading-6 tracking-[-0.02em]"
 				>
 					{title}
 					<Image
@@ -72,11 +72,11 @@ function Summary({ user, details }: { user: UserDetail; details: Registration })
 		["학적 상태", details.status],
 	]
 	return (
-		<dl className="grid gap-y-5 pb-[10px] text-sm sm:px-5">
+		<dl className="grid gap-y-5 pb-[10px] text-sm tracking-normal sm:px-5">
 			{rows.map(([label, value]) => (
 				<div key={label} className="flex justify-between gap-4">
 					<dt className="shrink-0 text-black-700">{label}</dt>
-					<dd className="text-right font-medium break-all">{value || "—"}</dd>
+					<dd className="text-right font-dot font-medium break-all">{value || "—"}</dd>
 				</div>
 			))}
 		</dl>
@@ -146,27 +146,32 @@ export function RegistrationForm() {
 	return (
 		<div
 			lang="ko"
-			className="min-h-dvh bg-white text-sm leading-[1.4] tracking-[-0.02em] text-black-900"
+			className="min-h-dvh bg-white text-sm leading-5 tracking-[-0.02em] text-[#1a1a1a]"
 		>
 			<RegistrationHeader complete={!!submitted} />
 			<div
 				className={cn(
-					"mx-auto w-full max-w-[480px] px-5 pt-6 pb-12 md:pt-10",
-					submitted && "md:pt-20",
+					"mx-auto w-full max-w-[480px] px-5 pt-6 pb-6 md:pt-10",
+					submitted && "md:max-w-[481px] md:pt-[79.5px] md:relative md:left-[0.5px]",
 				)}
 			>
 				<h1
 					className={cn(
-						"mb-6 font-semibold leading-[1.4] md:mb-10 md:text-[24px]",
-						submitted ? "text-[24px]" : "text-[20px]",
+						"mb-6 font-semibold tracking-[-0.02em] md:mb-10 md:text-[24px] md:leading-[34px]",
+						submitted
+							? "text-[24px] leading-[34px] max-md:translate-y-px"
+							: "text-[20px] leading-7 md:translate-y-px",
 					)}
 				>
 					27-1학기 활동회원 등록
 				</h1>
 				{submitted ? (
 					<div className="mb-[30px]">
-						<p className="text-[15px] font-medium" aria-live="polite">
-							이번 학기 활동회원 등록 신청이 완료되었어요. (미리보기)
+						<p
+							className="font-dot text-[15px] leading-[18px] tracking-normal font-medium"
+							aria-live="polite"
+						>
+							이번 학기 활동회원 등록 신청이 완료되었어요.
 						</p>
 						<div className="mt-[15px] flex gap-[10px]">
 							{[
@@ -176,7 +181,7 @@ export function RegistrationForm() {
 								<ActionButton
 									asChild
 									key={href}
-									className="h-[42px] flex-1 bg-black-900 px-1 text-sm font-medium hover:bg-black-700"
+									className="h-[42px] flex-1 bg-[#1a1a1a] px-1 font-dot text-sm tracking-[-0.02em] font-medium hover:bg-black-700"
 								>
 									<Link href={href}>{label}</Link>
 								</ActionButton>
@@ -192,8 +197,14 @@ export function RegistrationForm() {
 							{number}
 						</span>
 						<div>
-							<p className="text-[15px] leading-[18px] font-medium">{guide}</p>
-							{description && <p className="mt-[6px] text-[13px] text-black-600">{description}</p>}
+							<p className="font-dot text-[15px] leading-[18px] tracking-normal font-medium">
+								{guide}
+							</p>
+							{description && (
+								<p className="mt-[6px] translate-y-px text-[13px] leading-[18px] tracking-[-0.02em] text-black-500">
+									{description}
+								</p>
+							)}
 						</div>
 					</div>
 				)}
@@ -220,14 +231,14 @@ export function RegistrationForm() {
 							{submitted ? (
 								<Summary user={user} details={submitted} />
 							) : (
-								<div className="flex flex-col gap-5 sm:px-5 [&_label]:flex [&_label]:flex-col [&_label]:gap-[6px] [&_label]:font-medium">
+								<div className="flex flex-col gap-5 sm:px-5 [&_label]:flex [&_label]:flex-col [&_label]:gap-[6px] [&_label]:font-dot [&_label]:font-medium">
 									<label htmlFor={nameId}>
 										이름
 										<Input
 											id={nameId}
 											value={user.name}
 											readOnly
-											className="h-10 rounded-[5px] border-black-300 px-4 text-sm font-normal shadow-none"
+											className="h-10 rounded-[5px] border-black-300 px-[15px] font-sans text-sm font-normal shadow-none"
 										/>
 									</label>
 									<label htmlFor={affiliationId}>
@@ -236,7 +247,7 @@ export function RegistrationForm() {
 											id={affiliationId}
 											{...register("affiliation")}
 											placeholder="소속(직장)이 있으신 경우 작성해주세요."
-											className="h-10 rounded-[5px] border-black-300 bg-white px-4 text-sm font-normal shadow-none placeholder:text-black-500"
+											className="h-10 rounded-[5px] border-black-300 bg-white px-[15px] font-sans text-sm font-normal shadow-none placeholder:text-black-500"
 										/>
 									</label>
 									<label>
@@ -245,7 +256,7 @@ export function RegistrationForm() {
 											<select
 												defaultValue=""
 												className={cn(
-													"h-10 w-full appearance-none rounded-[5px] border border-black-300 bg-white px-4 text-[15px] font-normal",
+													"h-10 w-full appearance-none rounded-[5px] border border-black-300 bg-white px-[15px] font-sans text-[15px] font-normal tracking-normal",
 													!status && "text-black-500",
 												)}
 												{...register("status", {
@@ -313,28 +324,31 @@ export function RegistrationForm() {
 					{step === "payment" && !submitted && open.includes("payment") && (
 						<ActionButton
 							type="submit"
-							className={cn("mt-5 w-full", !paid && "opacity-50 hover:bg-peach-300")}
+							className={cn(
+								"mt-5 w-full tracking-normal",
+								!paid && "opacity-50 hover:bg-peach-300",
+							)}
 						>
 							제출하기
 						</ActionButton>
 					)}
 				</form>
 				{submitted && (
-					<p className="mt-[15px] text-black-600">
+					<p className="mt-[15px] text-black-500">
 						궁금한 점은 운영진에게 문의해 주세요.{" "}
-						<a className="underline" href="mailto:master@wafflestudio.com">
+						<a className="underline max-md:block" href="mailto:master@wafflestudio.com">
 							master@wafflestudio.com
 						</a>
 					</p>
 				)}
-				<p className="mt-6 text-xs text-black-600">
+				<p className="mt-5 text-xs text-black-600">
 					미리보기 · 입력한 정보와 서명은 서버에 저장되지 않습니다.
 				</p>
 			</div>
 			{message && (
 				<div
 					role="alert"
-					className="fixed top-[61px] left-1/2 z-[100] flex min-h-[42px] w-max max-w-[95vw] -translate-x-1/2 items-center gap-[15px] rounded-[10px] bg-black-700 px-4 py-2 font-medium text-white sm:px-[30px]"
+					className="fixed top-[61px] left-1/2 z-[100] flex min-h-[42px] w-max max-w-[95vw] min-w-[min(365px,95vw)] justify-center -translate-x-1/2 items-center gap-[15px] rounded-[10px] bg-black-700 px-4 py-2 font-medium text-white sm:px-[30px]"
 				>
 					<Image src="/registration/alert.svg" width={20} height={20} alt="" />
 					{message}
