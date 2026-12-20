@@ -3,8 +3,10 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useAuth } from "@/components/providers/auth-provider"
+import { RegistrationNotice } from "@/components/registration/registration-notice"
 import { usePendingUsers } from "@/hooks/use-members"
 import { useRequests } from "@/hooks/use-requests"
+import { registrationPreviewEnabled } from "@/lib/registration-preview"
 import type { UserLnbRole } from "@/types"
 
 interface StatCardProps {
@@ -18,7 +20,7 @@ function StatCard({ href, label, value, unit }: StatCardProps) {
 	return (
 		<Link
 			href={href}
-			className="group relative flex h-[218px] w-[340px] shrink-0 border-black-900 border-l-[0.5px] px-[46px] py-[40px] transition-colors hover:bg-black-100 focus-visible:bg-black-100 focus-visible:outline-2 focus-visible:outline-peach-500 focus-visible:outline-offset-2"
+			className="group relative flex h-[218px] w-full max-w-[340px] shrink-0 border-black-900 border-l-[0.5px] px-[46px] py-[40px] transition-colors hover:bg-black-100 focus-visible:bg-black-100 focus-visible:outline-2 focus-visible:outline-peach-500 focus-visible:outline-offset-2"
 		>
 			<div className="flex flex-col gap-[40px]">
 				<h2 className="text-[18px] font-bold leading-[1.5] tracking-[-0.18px] text-black-900">
@@ -60,7 +62,7 @@ function QuickLinkCard({
 	return (
 		<Link
 			href={href}
-			className="relative h-[240px] min-w-[280px] flex-1 border-black-300 border-l transition-colors hover:bg-black-100 focus-visible:bg-black-100 focus-visible:outline-2 focus-visible:outline-peach-500 focus-visible:outline-offset-2"
+			className="relative h-[240px] min-w-[min(280px,100%)] flex-1 border-black-300 border-l transition-colors hover:bg-black-100 focus-visible:bg-black-100 focus-visible:outline-2 focus-visible:outline-peach-500 focus-visible:outline-offset-2"
 		>
 			<Image src={imageSrc} alt={imageAlt} width={100} height={100} className={imageClassName} />
 			<div className="absolute right-[30px] bottom-[18px] left-[30px] flex flex-col gap-[4px]">
@@ -93,7 +95,7 @@ export default function DashboardPage() {
 	const requestCount = receivedRequests.data?.items.length
 
 	return (
-		<div className="mx-auto flex w-full max-w-[1100px] flex-col gap-[60px] px-[20px] pt-[38px] pb-[40px]">
+		<div className="mx-auto flex w-full max-w-[1100px] flex-col gap-[30px] px-[20px] pt-6 md:gap-[60px] md:pt-[38px] pb-[40px]">
 			<header className="flex flex-col gap-[4px]">
 				<h1 className="text-[28px] font-semibold leading-[1.5] tracking-[-0.28px] text-black-900">
 					안녕하세요, {user?.name ?? "회원"}님
@@ -102,6 +104,8 @@ export default function DashboardPage() {
 					와플스튜디오 회원 포털 와피스에 오신 것을 환영합니다!
 				</p>
 			</header>
+
+			{registrationPreviewEnabled && <RegistrationNotice />}
 
 			<div className="flex flex-col gap-[40px]">
 				{showReceivedRequests && (
