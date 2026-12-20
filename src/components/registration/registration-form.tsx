@@ -15,12 +15,7 @@ import { PaymentDetails } from "./payment-details"
 import { RegistrationHeader } from "./registration-header"
 import { SignatureField, SignaturePreview } from "./signature-field"
 
-const statuses = [
-	"학부생",
-	"대학원생",
-	"휴학생",
-	"졸업생",
-] as const satisfies readonly GraduationStatus[]
+const statuses = ["학부생", "대학원생", "졸업생"] as const satisfies readonly GraduationStatus[]
 const paymentError = "회비 입금 체크박스를 누르셔야 제출이 완료됩니다."
 const schema = z.object({
 	affiliation: z.string().trim(),
